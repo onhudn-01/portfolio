@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>홍길동 | PORTFOLIO</title>
+    <title>신지혜 | PORTFOLIO</title>
 
     <style>
         * {
@@ -12,82 +12,165 @@
 
         body {
             margin: 0;
-            font-family: "맑은 고딕", sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
+            min-height: 100vh;
+            font-family: "맑은 고딕", "Malgun Gothic", sans-serif;
+            /* 이미지 느낌의 올리브 그린 & 웜 그레이 그라데이션 */
+            background: linear-gradient(135deg, #b8bcb3 0%, #98a282 45%, #7e8d5e 100%);
+            background-attachment: fixed;
+            color: #2f3629;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* 헤더: 투명감 있는 다크 올리브/그레이 톤 */
         header {
-            background-color: #172b4d;
-            color: white;
+            background: linear-gradient(135deg, rgba(84, 92, 74, 0.72) 0%, rgba(122, 134, 96, 0.65) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #f7f8f5;
             text-align: center;
-            padding: 50px 20px;
+            padding: 36px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 16px rgba(47, 54, 41, 0.12);
         }
 
-        header h1 {
-            margin: 15px 0;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        .project {
-            background-color: white;
-            border: 1px solid #e1e5eb;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-
-        .number {
+        header .tag {
+            margin: 0;
             font-size: 13px;
-            color: #777;
+            letter-spacing: 2px;
+            color: #e4e9d8;
             font-weight: bold;
         }
 
-        .project h3 {
-            color: #172b4d;
+        header h1 {
             margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            margin: 4px 0;
+            font-size: 15px;
+            color: #eef1e8;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            font-size: 20px;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(47, 54, 41, 0.25);
+            border-left: 4px solid rgba(255, 255, 255, 0.85);
+            padding-left: 12px;
+        }
+
+        /* 첫 페이지에 4개 카드가 한눈에 들어오는 2x2 그리드 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(47, 54, 41, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 28px rgba(47, 54, 41, 0.18);
+        }
+
+        .number {
+            font-size: 12px;
+            color: #6f7c58;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .project h3 {
+            color: #2f3629;
+            margin: 8px 0 10px;
+            font-size: 20px;
         }
 
         .project p {
-            color: #666;
-            line-height: 1.7;
+            color: #5a6152;
+            line-height: 1.6;
+            font-size: 14px;
+            margin: 0 0 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
-            margin: 5px 5px 5px 0;
-            background-color: #172b4d;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #8b9183 0%, #6f7f50 100%);
             color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 8px;
             font-size: 14px;
+            font-weight: bold;
+            transition: opacity 0.2s ease;
         }
 
         .button:hover {
-            background-color: #345580;
+            opacity: 0.9;
         }
 
         .download {
-            background-color: white;
-            color: #172b4d;
-            border: 1px solid #172b4d;
+            background: rgba(255, 255, 255, 0.9);
+            color: #5b6940;
+            border: 1.5px solid #8a9770;
         }
 
         .download:hover {
-            background-color: #e8edf5;
+            background: #eef1e6;
         }
 
         footer {
             text-align: center;
-            color: #777;
-            padding: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
             font-size: 13px;
+            text-shadow: 0 1px 3px rgba(47, 54, 41, 0.2);
+        }
+
+        /* 모바일 화면에서는 1열로 자동 전환 */
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 28px 16px;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
@@ -96,117 +179,68 @@
 
     <!-- 개인정보 수정 영역 -->
     <header>
-        <p>INFORMATION SECURITY</p>
+        <p class="tag">INFORMATION SECURITY</p>
         <h1>신지혜 PORTFOLIO</h1>
-        <p>정보보안 엔지니어 지원자</p>
-        <p>onhudn@gmail.com</p>
+        <p class="subtitle">보안 엔지니어 지원자</p>
+        <p class="subtitle">onhudn@gmail.com</p>
     </header>
 
     <main class="container">
 
-        <h2>PROJECT PORTFOLIO</h2>
+        <h2 class="section-title">PROJECT PORTFOLIO</h2>
 
-        <!-- 첫 번째 포트폴리오 -->
-        <section class="project">
-            <span class="number">PROJECT 01</span>
+        <div class="portfolio-grid">
 
-            <h3>네트워크 인프라 구축</h3>
+            <!-- 첫 번째 포트폴리오 -->
+            <section class="project">
+                <div>
+                    <span class="number">PROJECT 01</span>
+                    <h3>Active Directory 기반 중앙 관리 서버 구축 및 운영</h3>
+                    <p>
+                        중앙 관리 서버 구축 및 사용자 그룹 구성 · 권한 관리 , Linux 서버 도메인 연동 , 보안 감사 정책 설정
 
-            <p>
-                VLAN, Routing, VPN, 네트워크 이중화
-            </p>
+                    </p>
+                </div>
 
-            <a href="project01.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
+                <div class="button-group">
+                    <a href="project01.pdf" target="_blank" rel="noopener" class="button">
+                        포트폴리오 보기
+                    </a>
+                    <a href="project01.pdf" download class="button download">
+                        PDF 다운로드
+                    </a>
+                </div>
+            </section>
 
-            <a href="[제출용]신지혜 _ AD 포트폴리오_v0.01.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
+            <!-- 두 번째 포트폴리오 -->
+            <section class="project">
+                <div>
+                    <span class="number">PROJECT 02</span>
+                    <h3>고가용성 기반 DBMS 구축 및 운영</h3>
+                    <p>
+                        DBMS 이중화 및 데이터 보호 , 트러블슈팅, DB 접근 통제
 
-        <!-- 두 번째 포트폴리오 -->
-        <section class="project">
-            <span class="number">PROJECT 02</span>
+                    </p>
+                </div>
 
-            <h3>웹 애플리케이션 모의해킹</h3>
+                <div class="button-group">
+                    <a href="project02.pdf" target="_blank" rel="noopener" class="button">
+                        포트폴리오 보기
+                    </a>
+                    <a href="project02.pdf" download class="button download">
+                        PDF 다운로드
+                    </a>
+                </div>
+            </section>
 
-            <p>
-                SQL Injection, XSS, 인증 및 세션 취약점 분석
-            </p>
 
-            <a href="project02.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
 
-            <a href="project02.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
-
-        <!-- 세 번째 포트폴리오 -->
-        <section class="project">
-            <span class="number">PROJECT 03</span>
-
-            <h3>정보시스템 취약점 진단</h3>
-
-            <p>
-                Linux, Windows, DBMS 취약점 진단 및 개선
-            </p>
-
-            <a href="project03.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
-
-            <a href="project03.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
-
-        <!-- 네 번째 포트폴리오 -->
-        <section class="project">
-            <span class="number">PROJECT 04</span>
-
-            <h3>최종 통합 보안 프로젝트</h3>
-
-            <p>
-                AS-IS 분석, TO-BE 설계 및 구축,
-                취약점 진단, 개선, 이행점검
-            </p>
-
-            <a href="project04.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
-
-            <a href="project04.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
+        </div>
 
     </main>
 
     <footer>
-        Copyright © 2026 홍길동. All Rights Reserved.
+        Copyright © 2026 신지혜. All Rights Reserved.
     </footer>
 
 </body>
